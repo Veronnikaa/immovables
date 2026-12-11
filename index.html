@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevPlatform — Управление недвижимостью</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">D</div>
+        <div>
+          <div class="brand-name">DevPlatform</div>
+          <div class="brand-sub">кабинет девелопера</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-dot"></span>Обзор
+        </button>
+        <button class="nav-item" data-view="objects">
+          <span class="nav-dot"></span>Объекты
+        </button>
+        <button class="nav-item" data-view="apartments">
+          <span class="nav-dot"></span>Квартиры
+        </button>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="mini-label">Сегодня</div>
+        <div class="mini-date" id="todayDate"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Платформа для девелопера</p>
+          <h1>Недвижимость и продажи</h1>
+          <p class="subtitle">Объекты, корпуса, квартиры и статусы продаж в одном окне.</p>
+        </div>
+        <div class="user-pill">
+          <div class="avatar">ВК</div>
+          <div>
+            <div class="user-name">Вероника</div>
+            <div class="user-role">Менеджер проекта</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="stats" id="stats">
+        <div class="stat-card">
+          <div class="stat-label">Объекты</div>
+          <div class="stat-value" id="statObjects">0</div>
+          <div class="stat-note">активных проекта</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Корпуса</div>
+          <div class="stat-value" id="statBuildings">0</div>
+          <div class="stat-note">в работе</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Свободно</div>
+          <div class="stat-value accent" id="statFree">0</div>
+          <div class="stat-note">квартир в продаже</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Продано</div>
+          <div class="stat-value" id="statSold">0</div>
+          <div class="stat-note">закрытых сделок</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Объекты недвижимости</h2>
+            <p class="panel-sub">Выберите объект, чтобы посмотреть корпуса и квартиры.</p>
+          </div>
+        </div>
+        <div class="objects-grid" id="objectsGrid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head row">
+          <div>
+            <h2>Квартиры и статусы продаж</h2>
+            <p class="panel-sub" id="tableSubtitle">Все квартиры по выбранным фильтрам.</p>
+          </div>
+          <div class="filters">
+            <label class="filter">
+              <span>Объект</span>
+              <select id="filterObject"></select>
+            </label>
+            <label class="filter">
+              <span>Корпус</span>
+              <select id="filterBuilding"></select>
+            </label>
+            <label class="filter">
+              <span>Статус</span>
+              <select id="filterStatus">
+                <option value="all">Все статусы</option>
+                <option value="Свободна">Свободна</option>
+                <option value="Бронь">Бронь</option>
+                <option value="Продана">Продана</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Квартира</th>
+                <th>Объект</th>
+                <th>Корпус</th>
+                <th>Этаж</th>
+                <th>Площадь</th>
+                <th>Цена</th>
+                <th>Статус</th>
+                <th>Действие</th>
+              </tr>
+            </thead>
+            <tbody id="apartmentsBody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot" id="tableFoot"></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
